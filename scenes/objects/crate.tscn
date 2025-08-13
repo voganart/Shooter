@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://dbiqaiqdq418m"]
+
+[ext_resource type="PackedScene" uid="uid://m2hjfmehb7xf" path="res://scenes/objects/item_container.tscn" id="1_ls5c6"]
+[ext_resource type="Script" uid="uid://cjep0up4htc4a" path="res://scenes/objects/crate.gd" id="2_m8sg4"]
+[ext_resource type="Texture2D" uid="uid://faf4265wp2a2" path="res://scenes/sprites/Crate.png" id="2_xu5n6"]
+[ext_resource type="Texture2D" uid="uid://bj3k6bh5qv40b" path="res://scenes/sprites/CrateLid.png" id="4_m8sg4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8sg4"]
+size = Vector2(202, 244)
+
+[node name="Crate" instance=ExtResource("1_ls5c6")]
+script = ExtResource("2_m8sg4")
+
+[node name="BaseSprite" parent="." index="0"]
+texture = ExtResource("2_xu5n6")
+
+[node name="LidSprite" parent="." index="1"]
+position = Vector2(0, -56)
+texture = ExtResource("4_m8sg4")
+
+[node name="CollisionShape2D" parent="." index="2"]
+shape = SubResource("RectangleShape2D_m8sg4")
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPositions" index="0"]
+position = Vector2(-72, -92)
+
+[node name="Marker2D2" type="Marker2D" parent="SpawnPositions" index="1"]
+position = Vector2(-27, -74)
+
+[node name="Marker2D3" type="Marker2D" parent="SpawnPositions" index="2"]
+position = Vector2(63, -87)
+
+[node name="Marker2D4" type="Marker2D" parent="SpawnPositions" index="3"]
+position = Vector2(59, -52)
+
+[node name="Marker2D5" type="Marker2D" parent="SpawnPositions" index="4"]
+position = Vector2(13, -60)
+
+[node name="Marker2D6" type="Marker2D" parent="SpawnPositions" index="5"]
+position = Vector2(-64, -33)

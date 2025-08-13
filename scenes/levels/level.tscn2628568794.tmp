@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b175533t5c0uy"]
+
+[ext_resource type="Script" uid="uid://kl5anexcugdi" path="res://scenes/levels/level.gd" id="1_b2cq8"]
+[ext_resource type="PackedScene" uid="uid://b18mhpmi8iipo" path="res://scenes/player/player.tscn" id="4_xb4v1"]
+[ext_resource type="PackedScene" uid="uid://c513jkw84mu3e" path="res://scenes/objects/bed.tscn" id="5_urvlt"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_b2cq8")
+
+[node name="Bed" parent="." instance=ExtResource("5_urvlt")]
+position = Vector2(770, 50)
+
+[node name="Player" parent="." instance=ExtResource("4_xb4v1")]
+position = Vector2(348, 435)

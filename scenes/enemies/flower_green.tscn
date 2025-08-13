@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://dgxwbrdq5n2i4"]
+
+[ext_resource type="Script" uid="uid://cnk0f45pactjr" path="res://scenes/enemies/flower_green.gd" id="1_ch6e0"]
+[ext_resource type="Texture2D" uid="uid://dpbjr73dhg7ol" path="res://scenes/sprites/FlowerGreen.png" id="1_w0hop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_thh3w"]
+radius = 1519.46
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ch6e0"]
+radius = 124.0
+
+[node name="FlowerGreen" type="CharacterBody2D" groups=["FlowerGreen"]]
+collision_layer = 2
+collision_mask = 11
+script = ExtResource("1_ch6e0")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_thh3w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CircleShape2D_ch6e0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_w0hop")
+
+[node name="LaserSpawnPositions" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="LaserSpawnPositions"]
+position = Vector2(73, 66)
+scale = Vector2(1.2, 1.2)
+
+[node name="Marker2D2" type="Marker2D" parent="LaserSpawnPositions"]
+position = Vector2(73, -63)
+scale = Vector2(1.2, 1.2)
+
+[node name="LaserCooldown" type="Timer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="LaserCooldown" to="." method="_on_laser_cooldown_timeout"]

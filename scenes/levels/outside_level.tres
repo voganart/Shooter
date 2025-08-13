@@ -1,0 +1,78 @@
+[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://bv5teghm675ns"]
+
+[ext_resource type="Texture2D" uid="uid://blju5pfrpkud" path="res://scenes/sprites/decales.png" id="1_elfnp"]
+[ext_resource type="Texture2D" uid="uid://b3pyquxou387w" path="res://scenes/sprites/dirt.png" id="2_7b6ce"]
+[ext_resource type="Texture2D" uid="uid://biqpek6amlsml" path="res://scenes/sprites/grass.png" id="3_h5qex"]
+[ext_resource type="Texture2D" uid="uid://5gdmy5cikbye" path="res://scenes/sprites/outside_walls.png" id="4_rgunj"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xorrk"]
+texture = ExtResource("1_elfnp")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wq65m"]
+texture = ExtResource("2_7b6ce")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qvsb0"]
+texture = ExtResource("3_h5qex")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+0:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xqqjy"]
+texture = ExtResource("4_rgunj")
+texture_region_size = Vector2i(256, 256)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -66.7076, 128, -67.163, 128, 63.5202, -128, 63.5202)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(69.9118, 65.6709, 55.2612, 73.1247, -43.6949, 72.6106, -57.0604, 63.1006, -128, 62.6095, -128, -66.7076, -56.8034, -66.1849, -41.3816, -78.7793, 45.0789, -78.5465, 68.3697, -72.6106, 80.193, -51.0202, 80.707, 45.3656)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65.622, -67.0215, -128, -67.0215, -128, 63.6005, -70.9091, 64.2225, -70.5981, 128, 59.7129, 128, 59.4019, 65.4665, 69.3541, 49.9163, 71.8421, -51.4713, 61.268, -66.3995, 47.2727, -76.3517, -52.2488, -76.0407)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(59.0909, -70.7536, 59.0909, -128, -71.8421, -128, -71.5311, -67.3326, -128, -66.7105, -128, 63.6005, -64.067, 63.6005, -51.0048, 70.1316, 49.1388, 70.7536, 60.6459, 62.0455, 70.2871, 47.7392, 70.5981, -53.3373)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(58.7799, 62.9785, 128, 61.7345, 128, -67.0215, 59.7129, -67.3326, 59.7129, -128, -70.9091, -128, -71.5311, -64.5335, -80.8613, -50.5383, -80.5502, 50.2273, -69.9761, 65.1555, -59.0909, 74.1747, 43.8517, 74.1747)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-70.1227, -128, -71.0334, 128, 59.1945, 128, 58.2838, -128)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(62.201, -62.5865, 69.6548, -45.1086, 68.8837, 47.4218, 58.6026, 64.8998, 61.1729, 128, -71.197, 128, -71.454, 65.6709, -81.7352, 48.964, -81.7352, -45.6226, -72.7392, -63.1006, -52.592, -74.6761, 43.9519, -73.3817)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-71.8421, 62.6675, -70.9091, 128, 59.0909, 128, 58.4689, 63.2895, 128, 62.3565, 128, -66.7105, 57.5359, -67.0215, 41.3636, -78.2177, -53.8038, -77.5957, -70.9091, -69.1986, -80.2393, -54.2704, -81.1723, 49.9163)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(64.4309, 64.2032, 73.0824, 45.0789, 73.5378, -46.9003, 63.0649, -63.7479, 62.6095, -128, -66.7076, -128, -66.7076, -62.8372, -77.1805, -49.177, -78.5465, 45.0789, -71.7164, 63.2926, -52.592, 74.6761, 45.3065, 76.0421)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64.2032, 64.4309, -45.0789, 73.0824, 46.9003, 73.5378, 63.7479, 63.0649, 128, 62.6095, 128, -66.7076, 62.8372, -66.7076, 49.177, -77.1805, -45.0789, -78.5465, -63.2926, -71.7164, -74.6761, -52.592, -76.0421, 45.3065)
+
+[resource]
+tile_size = Vector2i(256, 256)
+physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 15
+sources/0 = SubResource("TileSetAtlasSource_xorrk")
+sources/1 = SubResource("TileSetAtlasSource_wq65m")
+sources/2 = SubResource("TileSetAtlasSource_qvsb0")
+sources/3 = SubResource("TileSetAtlasSource_xqqjy")

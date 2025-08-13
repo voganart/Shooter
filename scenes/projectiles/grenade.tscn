@@ -1,0 +1,281 @@
+[gd_scene load_steps=29 format=3 uid="uid://caliaensmk3b8"]
+
+[ext_resource type="Texture2D" uid="uid://0qa5yf3tcvd8" path="res://scenes/sprites/Grenade.png" id="1_1mnvm"]
+[ext_resource type="Script" uid="uid://bcx3m31omb0qn" path="res://scenes/projectiles/grenade.gd" id="1_b7x1w"]
+[ext_resource type="Texture2D" uid="uid://cywbr0ugp1ybn" path="res://scenes/vfx/ExplosionVfx/0001.png" id="3_n6435"]
+[ext_resource type="Texture2D" uid="uid://i6tygnj0m8ki" path="res://scenes/vfx/ExplosionVfx/0002.png" id="4_ollrg"]
+[ext_resource type="Texture2D" uid="uid://cviu8ev01l7w5" path="res://scenes/vfx/ExplosionVfx/0003.png" id="5_dvbhg"]
+[ext_resource type="Texture2D" uid="uid://f23lty2x48sh" path="res://scenes/vfx/ExplosionVfx/0004.png" id="6_av1on"]
+[ext_resource type="Texture2D" uid="uid://b2ol11nh6w25a" path="res://scenes/vfx/ExplosionVfx/0005.png" id="7_yrny2"]
+[ext_resource type="Texture2D" uid="uid://dwbaqeaigvlwv" path="res://scenes/vfx/ExplosionVfx/0006.png" id="8_wmk8y"]
+[ext_resource type="Texture2D" uid="uid://b50unc3f3wtpt" path="res://scenes/vfx/ExplosionVfx/0007.png" id="9_qj6ai"]
+[ext_resource type="Texture2D" uid="uid://cod2bmmhnvi5p" path="res://scenes/vfx/ExplosionVfx/0008.png" id="10_tomvl"]
+[ext_resource type="Texture2D" uid="uid://demcd1rdt3ry4" path="res://scenes/vfx/ExplosionVfx/0009.png" id="11_1t3x2"]
+[ext_resource type="Texture2D" uid="uid://b7q56g33flex3" path="res://scenes/vfx/ExplosionVfx/0010.png" id="12_7av1y"]
+[ext_resource type="Texture2D" uid="uid://c57h1pnpww15l" path="res://scenes/vfx/ExplosionVfx/0011.png" id="13_slx26"]
+[ext_resource type="Texture2D" uid="uid://brrqug8ydxxwr" path="res://scenes/vfx/ExplosionVfx/0012.png" id="14_hiv6k"]
+[ext_resource type="Texture2D" uid="uid://dubba6tenjgwv" path="res://scenes/vfx/ExplosionVfx/0013.png" id="15_1lyvd"]
+[ext_resource type="Texture2D" uid="uid://fy62dvuwxx25" path="res://scenes/vfx/ExplosionVfx/0014.png" id="16_xnv5v"]
+[ext_resource type="Texture2D" uid="uid://drn6rwcssi016" path="res://scenes/vfx/ExplosionVfx/0015.png" id="17_w40r4"]
+[ext_resource type="Texture2D" uid="uid://rjeqqqn5lmiw" path="res://scenes/vfx/ExplosionVfx/0016.png" id="18_gc7p6"]
+[ext_resource type="Texture2D" uid="uid://drvxqjwhmgfem" path="res://scenes/vfx/ExplosionVfx/0017.png" id="19_wfn2e"]
+[ext_resource type="Texture2D" uid="uid://bauy665mirs83" path="res://scenes/sprites/CloudDot.png" id="20_ollrg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_b7x1w"]
+friction = 10.0
+bounce = 0.4
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b7x1w"]
+radius = 31.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n6435"]
+blend_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q4osw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_n6435")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ollrg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dvbhg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_av1on")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yrny2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wmk8y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qj6ai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tomvl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1t3x2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_7av1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_slx26")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_hiv6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1lyvd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xnv5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_w40r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_gc7p6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_wfn2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_wfn2e")
+}, {
+"duration": 5.0,
+"texture": null
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="Animation" id="Animation_ollrg"]
+resource_name = "Blink"
+length = 2.0
+step = 0.01
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"explode"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:visible")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RedLight:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 2, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0, 2, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ExplosionLight:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_frn28"]
+resource_name = "Explosion"
+length = 0.6
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Explosion:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0199895, 0.04108, 0.0624499, 0.0823622, 0.102988, 0.123847, 0.143557, 0.163778, 0.18788, 0.212261, 0.239403, 0.267647, 0.294914, 0.319962, 0.341892, 0.367499),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Explosion:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.00464725, 0.0353432, 0.324459, 0.385392),
+"transitions": PackedFloat32Array(4.28709, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.49),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:visible")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.14),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ExplosionLight:energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.4221),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 7.38, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_6gkpw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uv0kc"]
+_data = {
+&"Blink": SubResource("Animation_ollrg"),
+&"Explosion": SubResource("Animation_frn28"),
+&"RESET": SubResource("Animation_6gkpw")
+}
+
+[node name="Grenade" type="RigidBody2D"]
+collision_layer = 8
+collision_mask = 15
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_b7x1w")
+gravity_scale = 0.0
+linear_damp = 1.6
+script = ExtResource("1_b7x1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b7x1w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -3)
+rotation = 0.727494
+texture = ExtResource("1_1mnvm")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_n6435")
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_q4osw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_uv0kc")
+}
+autoplay = "Blink"
+
+[node name="RedLight" type="PointLight2D" parent="."]
+color = Color(0.703784, 0.308917, 0.0706258, 1)
+energy = 1.00968
+texture = ExtResource("20_ollrg")
+texture_scale = 2.0
+
+[node name="ExplosionLight" type="PointLight2D" parent="."]
+scale = Vector2(15.8699, 15.8699)
+color = Color(1, 0.326753, 0.233369, 1)
+energy = 6.8
+texture = ExtResource("20_ollrg")

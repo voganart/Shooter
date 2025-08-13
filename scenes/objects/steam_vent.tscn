@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3 uid="uid://bmwbgmnthhn"]
+
+[ext_resource type="Texture2D" uid="uid://bv6ohqs7fu7fe" path="res://scenes/sprites/VentHole.png" id="1_tsb1a"]
+[ext_resource type="Texture2D" uid="uid://bauy665mirs83" path="res://scenes/sprites/CloudDot.png" id="2_2mcvv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tsb1a"]
+radius = 60.0333
+
+[sub_resource type="Gradient" id="Gradient_pow88"]
+offsets = PackedFloat32Array(0, 0.49501, 1)
+colors = PackedColorArray(0.691357, 0.691357, 0.691357, 0.733333, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xo8ij"]
+gradient = SubResource("Gradient_pow88")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tsb1a"]
+lifetime_randomness = 0.23
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 30.71
+spread = 40.685
+gravity = Vector3(40, -45, 0)
+linear_accel_min = -15.41
+linear_accel_max = 9.21
+radial_accel_min = -32.66
+radial_accel_max = 8.21
+damping_min = 6.03
+damping_max = 17.253
+scale_max = 3.0
+scale_over_velocity_max = 10.0
+color = Color(0.776471, 0.776471, 0.776471, 0.690196)
+color_ramp = SubResource("GradientTexture1D_xo8ij")
+hue_variation_min = -2.23517e-08
+hue_variation_max = -2.23517e-08
+turbulence_enabled = true
+turbulence_noise_strength = 2.26
+turbulence_noise_speed = Vector3(1, 0, 0)
+turbulence_noise_speed_random = 1.0
+turbulence_influence_max = 0.197
+
+[node name="SteamVent" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CircleShape2D_tsb1a")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_tsb1a")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 80
+texture = ExtResource("2_2mcvv")
+lifetime = 10.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_tsb1a")

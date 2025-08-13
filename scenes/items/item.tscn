@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://bie4f8e5c7vio"]
+
+[ext_resource type="Script" uid="uid://sqq66j87a447" path="res://scenes/items/item.gd" id="1_fat2f"]
+[ext_resource type="Texture2D" uid="uid://d01l5bdu20omo" path="res://scenes/sprites/Orb.png" id="1_xhhhv"]
+[ext_resource type="Texture2D" uid="uid://bauy665mirs83" path="res://scenes/sprites/CloudDot.png" id="2_jgeia"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jgeia"]
+radius = 109.115
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fat2f"]
+blend_mode = 1
+
+[node name="Item" type="Area2D"]
+collision_layer = 16
+script = ExtResource("1_fat2f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_jgeia")
+debug_color = Color(0, 0.6, 0.701961, 0.141176)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.301961)
+material = SubResource("CanvasItemMaterial_fat2f")
+texture = ExtResource("1_xhhhv")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+texture = ExtResource("2_jgeia")
+texture_scale = 5.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

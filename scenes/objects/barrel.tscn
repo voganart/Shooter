@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://qgujepo21qay"]
+
+[ext_resource type="PackedScene" uid="uid://m2hjfmehb7xf" path="res://scenes/objects/item_container.tscn" id="1_ky1ul"]
+[ext_resource type="Texture2D" uid="uid://bnofsnbbkqlav" path="res://scenes/sprites/Barrel.png" id="2_1kn84"]
+[ext_resource type="Script" uid="uid://dpsprkkvw2si8" path="res://scenes/objects/barrel.gd" id="2_kldud"]
+[ext_resource type="Texture2D" uid="uid://ck0qn0nufkmd1" path="res://scenes/sprites/BarrelLid.png" id="4_kldud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kldud"]
+size = Vector2(170, 240)
+
+[node name="Barrel" instance=ExtResource("1_ky1ul")]
+script = ExtResource("2_kldud")
+
+[node name="BaseSprite" parent="." index="0"]
+texture = ExtResource("2_1kn84")
+
+[node name="LidSprite" parent="." index="1"]
+position = Vector2(0, -72)
+texture = ExtResource("4_kldud")
+
+[node name="CollisionShape2D" parent="." index="2"]
+shape = SubResource("RectangleShape2D_kldud")
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPositions" index="0"]
+position = Vector2(-1, -76)

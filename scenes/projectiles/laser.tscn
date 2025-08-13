@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://cystcpsjrdb5x"]
+
+[ext_resource type="Script" uid="uid://df04iymurmvrs" path="res://scenes/projectiles/laser.gd" id="1_e6ads"]
+[ext_resource type="Texture2D" uid="uid://cxswwneuud05j" path="res://scenes/sprites/Laser.png" id="1_rlgyd"]
+[ext_resource type="Texture2D" uid="uid://bauy665mirs83" path="res://scenes/sprites/CloudDot.png" id="3_cwxws"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e6ads"]
+radius = 5.0
+height = 114.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cwxws"]
+blend_mode = 1
+
+[node name="Laser" type="Area2D"]
+collision_layer = 8
+collision_mask = 23
+script = ExtResource("1_e6ads")
+speed = 2500
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2, 2)
+shape = SubResource("CapsuleShape2D_e6ads")
+
+[node name="DestroyTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="CollisionTimer" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+scale = Vector2(2, 2)
+texture = ExtResource("1_rlgyd")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+material = SubResource("CanvasItemMaterial_cwxws")
+scale = Vector2(1.8, 5.7)
+color = Color(0.149264, 0.861169, 0.86851, 1)
+energy = 2.0
+texture = ExtResource("3_cwxws")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]
+[connection signal="timeout" from="CollisionTimer" to="." method="_on_collision_timer_timeout"]

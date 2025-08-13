@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dbiqaiqdq418m"]
+
+[ext_resource type="PackedScene" uid="uid://m2hjfmehb7xf" path="res://scenes/objects/item_container.tscn" id="1_ls5c6"]
+[ext_resource type="Texture2D" uid="uid://faf4265wp2a2" path="res://scenes/sprites/Crate.png" id="2_xu5n6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8sg4"]
+size = Vector2(202, 244)
+
+[node name="Crate" instance=ExtResource("1_ls5c6")]
+script = null
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_xu5n6")
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_m8sg4")

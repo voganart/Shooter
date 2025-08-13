@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2a6i6vvmpfll"]
+
+[ext_resource type="Texture2D" uid="uid://bvpum1odqkgca" path="res://scenes/sprites/Building.png" id="1_bkbwb"]
+[ext_resource type="Script" uid="uid://daelhxapghp66" path="res://scenes/objects/building.gd" id="1_nww7l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkbwb"]
+size = Vector2(795, 605)
+
+[node name="Building" type="StaticBody2D"]
+script = ExtResource("1_nww7l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("1_bkbwb")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(77.6, 77.6)
+polygon = PackedVector2Array(-10.116, -6.94588, -10.0773, 6.84278, -6.67526, 9.30412, -4.57474, 9.31701, -4.63918, 3.41495, -4.14948, 2.80928, 5.28351, 2.84794, 5.70876, 3.38918, 5.70876, 9.34278, 8.80155, 9.35567, 9.62629, 8.73711, 9.92268, 7.61598, 9.83247, -9.3299, -6.84278, -9.3299)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(45.5, 525.5)
+shape = SubResource("RectangleShape2D_bkbwb")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

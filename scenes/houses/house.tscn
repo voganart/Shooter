@@ -1,0 +1,51 @@
+[gd_scene load_steps=4 format=4 uid="uid://b56anbsdfldo0"]
+
+[ext_resource type="Script" uid="uid://hsk8ucbltvj5" path="res://scenes/houses/house.gd" id="1_nwqdy"]
+[ext_resource type="PackedScene" uid="uid://bl835drh5ipg1" path="res://scenes/objects/simple_light.tscn" id="2_b1fwh"]
+[ext_resource type="TileSet" uid="uid://bvkcpiwegklnn" path="res://scenes/levels/house.tres" id="2_nwqdy"]
+
+[node name="House" type="Area2D"]
+scale = Vector2(2, 2)
+collision_layer = 4
+script = ExtResource("1_nwqdy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-682, -672.5, 419, -670.5, 459.5, -653, 488.5, -635, 516.5, -597, 533.5, -562.5, 537.5, -242.5, 543.5, -212.5, 559.5, -189.5, 579, -171.5, 604, -160, 917, -161, 957, -148.5, 992.5, -129.5, 1025.4, -86.2874, 1047, -46, 1050, 286.5, 1007.5, 369, 930, 414.5, 352.5, 413.5, 293.5, 449.5, 275.5, 529, 250, 611, 177.5, 665, -161.5, 672.5, -188.5, 647, -191, 619.5, -340.5, 623, -339.5, 648, -359.5, 671.5, -444.5, 667, -516.5, 617.5, -549.5, 542, -550, 247, -558.5, 211.5, -575.5, 180, -609, 163.5, -645, 158.5, -726.5, 142, -785, 84, -810, 7, -805, -551, -764, -625.5)
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(-1416, -1280)
+tile_set = ExtResource("2_nwqdy")
+format = 2
+
+[node name="Floor" type="TileMapLayer" parent="TileMap"]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAADAAcAAAAAAAIAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAFAAMAAAABAAEAAAAGAAMAAAABAAEAAAAGAAQAAAABAAEAAAAFAAQAAAABAAEAAAAEAAQAAAABAAEAAAADAAQAAAABAAEAAAADAAUAAAABAAQAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAHAAQAAAAAAAUAAAAHAAIAAAACAAAAAAAHAAMAAAACAAEAAAAGAAIAAAABAAAAAAAFAAIAAAABAAAAAAAEAAIAAAABAAAAAAADAAIAAAABAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAEAAAACAAQAAAAAAAEAAAACAAUAAAAAAAIAAAADAAYAAAAAAAEAAAAEAAcAAAABAAIAAAAFAAcAAAABAAIAAAAGAAYAAAAAAAQAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAIAAUAAAABAAEAAAAIAAQAAAABAAAAAAAHAAYAAAABAAIAAAAIAAYAAAABAAIAAAAJAAUAAAACAAEAAAAJAAYAAAACAAIAAAAJAAQAAAACAAAAAAAGAAcAAAACAAIAAAA=")
+tile_set = ExtResource("2_nwqdy")
+
+[node name="Interior walls" type="TileMapLayer" parent="TileMap"]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAGAAQAAAAEAAgAAAAHAAQAAAAEAAgAAAAEAAUAAAAEAAgAAAADAAUAAAAEAAgAAAAFAAQAAAABAAYAAAAEAAIAAAACAAYAAAAFAAUAAAABAAYAAAAGAAUAAAABAAcAAAAGAAYAAAACAAcAAAAEAAMAAAAAAAYAAAAEAAQAAAAAAAgAAAA=")
+tile_set = ExtResource("2_nwqdy")
+
+[node name="Outer walls" type="TileMapLayer" parent="TileMap"]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAHAAIAAAAFAAAAAAAGAAIAAAAEAAAAAAAFAAIAAAAEAAAAAAAEAAIAAAAEAAAAAAADAAIAAAAEAAAAAAACAAIAAAADAAAAAAACAAMAAAADAAEAAAACAAQAAAADAAEAAAAHAAMAAAAFAAEAAAAHAAQAAAADAAIAAAAIAAQAAAAEAAIAAAAJAAUAAAAFAAEAAAAJAAYAAAAFAAIAAAAJAAQAAAAFAAAAAAAIAAYAAAAEAAIAAAAHAAYAAAAEAAIAAAAGAAYAAAADAAAAAAAGAAcAAAAFAAIAAAADAAcAAAADAAIAAAACAAUAAAADAAIAAAADAAYAAAADAAEAAAADAAUAAAAFAAAAAAAEAAcAAAAEAAEAAAAFAAcAAAAEAAAAAAA=")
+tile_set = ExtResource("2_nwqdy")
+
+[node name="SimpleLight" parent="." instance=ExtResource("2_b1fwh")]
+position = Vector2(-181.5, 161)
+
+[node name="SimpleLight2" parent="." instance=ExtResource("2_b1fwh")]
+position = Vector2(119.5, -595)
+rotation = 6.28318
+
+[node name="SimpleLight4" parent="." instance=ExtResource("2_b1fwh")]
+position = Vector2(-737.5, -262.5)
+rotation = 4.71238
+
+[node name="SimpleLight3" parent="." instance=ExtResource("2_b1fwh")]
+position = Vector2(971, 122.5)
+rotation = 1.57079
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

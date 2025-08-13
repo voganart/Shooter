@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://b18mhpmi8iipo"]
+
+[ext_resource type="Texture2D" uid="uid://hloi4cxoq4pb" path="res://scenes/sprites/Player.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://bmsljg87mane8" path="res://scenes/player/player.gd" id="1_dovo2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dovo2"]
+radius = 114.07
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_dovo2")
+
+[node name="PlayerImage" type="Sprite2D" parent="."]
+position = Vector2(11, -45)
+texture = ExtResource("1_8afob")
+region_rect = Rect2(55.9996, 322.334, 296, 321.333)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dovo2")
+
+[node name="LaserTimer" type="Timer" parent="."]
+wait_time = 0.5
+
+[connection signal="timeout" from="LaserTimer" to="." method="_on_laser_timer_timeout"]

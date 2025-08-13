@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://c513jkw84mu3e"]
+
+[ext_resource type="Texture2D" uid="uid://bnuetch0w5ugc" path="res://scenes/sprites/Bad.png" id="1_us1fn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_us1fn"]
+size = Vector2(115, 243.667)
+
+[node name="Bed" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 11
+
+[node name="Bed" type="Sprite2D" parent="."]
+position = Vector2(0, 5)
+scale = Vector2(3, 3)
+texture = ExtResource("1_us1fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -1.5)
+rotation = 1.5708
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_us1fn")

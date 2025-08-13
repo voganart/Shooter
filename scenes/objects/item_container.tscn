@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://m2hjfmehb7xf"]
+
+[ext_resource type="Script" uid="uid://cruky1lqib7ek" path="res://scenes/objects/item_container.gd" id="1_ika2y"]
+
+[node name="ItemContainer" type="StaticBody2D" groups=["Container"]]
+collision_layer = 4
+collision_mask = 15
+script = ExtResource("1_ika2y")
+
+[node name="BaseSprite" type="Sprite2D" parent="."]
+
+[node name="LidSprite" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="SpawnPositions" type="Node2D" parent="."]

@@ -1,0 +1,112 @@
+[gd_scene load_steps=12 format=3 uid="uid://b18mhpmi8iipo"]
+
+[ext_resource type="Texture2D" uid="uid://hloi4cxoq4pb" path="res://scenes/sprites/Player.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://bmsljg87mane8" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://bauy665mirs83" path="res://scenes/sprites/CloudDot.png" id="3_gmlin"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lvxji"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_p47bc"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.162, 1)
+colors = PackedColorArray(0.266667, 1, 0.87451, 1, 1.34766e-05, 0.682657, 0.924232, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_75vfm"]
+gradient = SubResource("Gradient_p47bc")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_gmlin"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.509294, 0.988601), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_lvxji"]
+curve = SubResource("Curve_gmlin")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0owmy"]
+lifetime_randomness = 0.54
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 5.0
+angle_min = -62.0
+angle_max = 28.0
+spread = 20.0
+flatness = 0.09
+initial_velocity_min = 1000.0
+initial_velocity_max = 2000.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.2
+scale_max = 0.8
+scale_curve = SubResource("CurveTexture_lvxji")
+scale_over_velocity_max = 197.76
+color_ramp = SubResource("GradientTexture1D_75vfm")
+hue_variation_min = -0.01
+hue_variation_max = 0.00999998
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 0.1
+turbulence_noise_speed = Vector3(7.18, 0, 0)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gmlin"]
+polygon = PackedVector2Array(-4, -124, -64, -97, -103, -39, -112, 15, -85, 72, -27, 105, 29, 99, 67, 65, 71, 55, 131, 55, 144, 53, 150, 48, 187, 46, 194, 38, 208, 36, 212, 26, 203, 15, 194, 15, 182, 7, 149, 8, 142, 2, 131, 1, 66, -86, 35, -112)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dovo2"]
+radius = 114.07
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 31
+script = ExtResource("1_dovo2")
+
+[node name="LaserVfx" type="GPUParticles2D" parent="."]
+physics_interpolation_mode = 2
+material = SubResource("CanvasItemMaterial_lvxji")
+position = Vector2(211, 29)
+emitting = false
+amount = 10
+amount_ratio = 0.5
+texture = ExtResource("3_gmlin")
+lifetime = 0.2
+one_shot = true
+speed_scale = 2.0
+explosiveness = 0.3
+randomness = 0.76
+local_coords = true
+trail_enabled = true
+trail_lifetime = 0.1
+process_material = SubResource("ParticleProcessMaterial_0owmy")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+position = Vector2(0.000640869, 6.00064)
+occluder = SubResource("OccluderPolygon2D_gmlin")
+
+[node name="PlayerImage" type="Sprite2D" parent="."]
+position = Vector2(41.0006, 14.0006)
+rotation = 1.5708
+texture = ExtResource("1_8afob")
+region_rect = Rect2(55.9996, 322.334, 296, 321.333)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_dovo2")
+
+[node name="LaserTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="GrenadeTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="LaserStartPosition" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="LaserStartPosition"]
+position = Vector2(208, 35)
+
+[node name="Marker2D2" type="Marker2D" parent="LaserStartPosition"]
+position = Vector2(201, 23)
+
+[node name="Marker2D3" type="Marker2D" parent="LaserStartPosition"]
+position = Vector2(201, 43)
+
+[connection signal="timeout" from="LaserTimer" to="." method="_on_laser_timer_timeout"]
+[connection signal="timeout" from="GrenadeTimer" to="." method="_on_grenade_timer_timeout"]
