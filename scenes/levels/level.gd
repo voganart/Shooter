@@ -10,7 +10,7 @@ func _ready() -> void:
 		container.connect('open', _on_container_opened)
 	for flowers in get_tree().get_nodes_in_group('FlowerGreen'):
 		flowers.connect('laser', _on_flower_green_laser)
-		
+
 func _on_container_opened(pos, direction):
 	var item = item_scene.instantiate()
 	item.position = pos
@@ -19,7 +19,7 @@ func _on_container_opened(pos, direction):
 
 func _on_player_laser(pos, direction, rot) -> void:
 	create_laser(pos, direction, rot)
-	
+
 func _on_flower_green_laser(pos, direction, rot) -> void:
 	create_laser(pos, direction, rot)
 
@@ -28,11 +28,10 @@ func _on_player_grenade(pos, direction) -> void:
 	grenade.position = pos
 	grenade.linear_velocity = direction * grenade.speed
 	$Projectiles.add_child(grenade)
-	
+
 func create_laser(pos, direction, rot) -> void:
 	var laser = laser_scene.instantiate() as Area2D
 	laser.position = pos
 	laser.direction = direction
 	laser.rotation_degrees = rad_to_deg(rot) + 90
 	$Projectiles.add_child(laser)
-	

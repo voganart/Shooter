@@ -9,7 +9,9 @@ var can_grenade: bool = true
 @export var max_speed: int = 800
 var speed: int = max_speed
 
-	
+
+func hit():
+	Globals.health -= 10
 	
 func _process(_delta: float) -> void:
 	var direction = Input.get_vector("left","right","up", "down")
@@ -25,7 +27,7 @@ func _process(_delta: float) -> void:
 		var laser_markers = $LaserStartPosition.get_children()
 		var selected_laser = laser_markers[randi() % laser_markers.size()]
 		can_laser = false
-		$LaserTimer.start(0.5)
+		$LaserTimer.start()
 		$LaserVfx.emitting = true
 		laser.emit(selected_laser.global_position, player_direction, rotation)
 		
@@ -34,8 +36,7 @@ func _process(_delta: float) -> void:
 		Globals.grenade_amount -= 1
 		var grenade_spawn_point = $LaserStartPosition/Marker2D
 		can_grenade = false
-		$GrenadeTimer.start(2)
-		
+		$GrenadeTimer.start()
 		grenade.emit(grenade_spawn_point.global_position, player_direction)
 		
 

@@ -158,8 +158,8 @@ texture_region_size = Vector2i(256, 256)
 0:6/0 = 0
 0:6/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_acb1q")
 0:6/0/occlusion_layer_0/polygon_1/polygon = SubResource("OccluderPolygon2D_5wa2s")
-0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(128, -21.6382, 111.578, -20.5092, 100.665, -12.6066, 98.0303, 0.940796, 101.793, 13.7355, 112.33, 22.3908, 128, 22.3908)
-0:6/0/physics_layer_0/polygon_1/points = PackedVector2Array(-128, -21.2833, -110.973, -20.8037, -104.378, -15.288, -99.7017, -8.45336, -99.342, 1.61873, -101.141, 12.5302, -106.656, 18.4055, -114.09, 22.2425, -128, 22.3624, -128, -2.06973)
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(21.6382, 128, 20.5092, 111.578, 12.6066, 100.665, -0.940796, 98.0303, -13.7355, 101.793, -22.3908, 112.33, -22.3908, 128)
+0:6/0/physics_layer_0/polygon_1/points = PackedVector2Array(21.2833, -128, 20.8037, -110.973, 15.288, -104.378, 8.45336, -99.7017, -1.61873, -99.342, -12.5302, -101.141, -18.4055, -106.656, -22.2425, -114.09, -22.3624, -128, 2.06973, -128)
 
 [resource]
 tile_size = Vector2i(256, 256)
